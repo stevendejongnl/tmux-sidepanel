@@ -141,6 +141,11 @@ class TestBackgroundTasks:
     def test_a_background_command_is_listed_when_it_starts(self):
         assert updated_tasks("", "working", BACKGROUND_START) == "bvz0tqfh6:shell:Run_sleep_25"
 
+    @pytest.mark.parametrize("response", ["a text", [{"type": "text"}], None])
+    def test_a_tool_response_that_is_not_an_object_adds_nothing(self, response):
+        payload = {"tool_name": "mcp__dns__search", "tool_response": response}
+        assert updated_tasks("", "working", payload) == ""
+
     def test_a_command_in_the_foreground_adds_nothing(self):
         payload = {**BACKGROUND_START, "tool_response": {"stdout": "done"}}
         assert updated_tasks("", "working", payload) == ""

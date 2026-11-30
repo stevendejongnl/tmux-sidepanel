@@ -146,7 +146,8 @@ def snapshot_tasks(payload: dict[str, Any]) -> list[Subagent]:
 
 def started_task(payload: dict[str, Any]) -> Subagent:
     """The background command that a Bash call has just started, or an entry without identifier."""
-    identifier = payload.get("tool_response", {}).get("backgroundTaskId", "")
+    response = payload.get("tool_response")
+    identifier = response.get("backgroundTaskId", "") if isinstance(response, dict) else ""
     description = payload.get("tool_input", {}).get("description", "")
     return task_entry(identifier, "shell", description)
 
